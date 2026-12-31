@@ -23,7 +23,7 @@ jobs:
       - run: python3 scripts/check_repo.py && python3 scripts/update_readme.py --check
       - run: bash -n demo.sh && shellcheck demo.sh migrate/migrate.sh tests/unfixed-migrate.sh demo/seed.sh
       - name: The judge itself, without Docker
-        run: node --test tests/
+        run: node --test tests/*.test.mjs
       - run: docker compose config --quiet
 
   acceptance:
