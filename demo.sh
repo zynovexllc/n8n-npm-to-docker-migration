@@ -195,7 +195,7 @@ step_media() {
     start "$service"
     docker run --rm --shm-size 1g --network "container:$(dc ps -q "$service")" --user "$(id -u):$(id -g)" -e HOME=/tmp \
       -e GIT_COMMIT="${GIT_COMMIT:-}" \
-      -v "$PWD/docs/media:/out" "$image" python -u /app/capture.py "$service"
+      -v "$PWD/docs/media:/out" -v "$PWD/$W/baseline.json:/baseline.json:ro" "$image" python -u /app/capture.py "$service"
     dc stop "$service"
   done
 }

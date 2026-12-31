@@ -23,6 +23,8 @@
 | Way back from 3.7.6 to 2.50.21 | **not run**, for the same reason |
 | Way back to npm and SQLite | passed |
 
+The two tests that could not run here passed later on GitHub in containers, with fictional data (commit 4ee8c98, 31 December 2026).
+
 ## What it found
 
 The first attempt failed. The demo gave n8n an ordinary PostgreSQL user, and n8n's importer stopped with
@@ -30,5 +32,6 @@ The first attempt failed. The demo gave n8n an ordinary PostgreSQL user, and n8n
 `demo/db/init.sql` now grants that one right, `migrate.sh` checks for it before it starts, and the
 [checklist](../docs/checklist.md) names it. Without the right, `migrate.sh` was seen to refuse with exit code 1.
 
-This run also made the first screenshots and recordings of this repository. A later run can replace them;
+This run also made the first screenshots and recordings of this repository, without captions and partly with pop-ups of n8n in the
+picture. A later run replaces them;
 [docs/media](../docs/media/README.md) says which run made the ones that are there now.

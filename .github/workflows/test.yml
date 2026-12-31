@@ -75,6 +75,7 @@ jobs:
           path: |
             docs/media/*.png
             docs/media/*.webm
+            docs/media/*.gif
             docs/media/source.json
       - if: always()
         run: bash demo.sh down

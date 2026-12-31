@@ -13,7 +13,9 @@ fault, repairs it, and tests the move, the upgrade and the way back.
 | What was run | Result |
 |---|---|
 | Automated suite, this repository | **Not run yet.** [reports/acceptance.md](reports/acceptance.md) is a placeholder until the first run |
-| By hand, without Docker | [8 of 10 tests passed, 2 not run: the upgrade and the way back from it](reports/native-run.md) |
+| GitHub Actions, containers, fictional data: upgrade to 3.7.6 | 6 new executions stored after the upgrade: 5 from calls, 1 from the schedule. Commit 4ee8c98, 31 December 2026 |
+| The same run: way back from 3.7.6 to 2.50.21 | passed. All 10 tests of that run passed |
+| By hand, without Docker | [8 of 10 tests passed. The upgrade and the way back from it could not run there; they passed in the containers on GitHub](reports/native-run.md) |
 | Lab, official tools only | [5 workflows, 3 credentials, 114 executions: all there. New executions stored: 0. Good calls answered: 0 of 4](reports/lab-runs.md#1-official-tools-only) |
 | Lab, repaired move | [5 workflows, 3 credentials, 113 executions: all there. New executions stored: 19. All 3 logins accepted](reports/lab-runs.md#2-repaired-move) |
 | Lab, upgrade to 3.7.6 | [the same 5, 3 and 113 unchanged; workflows run, all 3 logins accepted](reports/lab-runs.md#3-upgrade-to-376) |
@@ -73,22 +75,22 @@ executions, moves it without the repair, breaks the move twice on purpose, moves
 way back, and writes `reports/acceptance.md` and `reports/acceptance.json`. It ends with an error if a test fails.
 
 Single steps, in this order: `bash demo.sh old`, `unfixed`, `breakage`, `move`, `upgrade`, `rollback`, `report`.
-Afterwards, `bash demo.sh media` takes screenshots and recordings of the n8n editor. Clean up with `bash demo.sh down`.
+Afterwards, `bash demo.sh media` takes screenshots and captioned recordings (WebM and GIF) of the n8n editor. Clean up with `bash demo.sh down`.
 That removes containers, volumes and `work/`, but not the images or Docker's build cache. The demo never clears that cache, because
 other projects on your computer share it.
 
 <!-- media:start -->
+[Full recording, official tools only (WebM)](docs/media/recording-unfixed.webm)
+
+[Full recording, repaired move (WebM)](docs/media/recording-new.webm)
+
 ![n8n after the official tools only: the call is not in the list](docs/media/executions-unfixed.png)
 
 ![n8n after the repaired move: the call is in the list](docs/media/executions-new.png)
 
-[Recording: one call after the official tools only](docs/media/recording-unfixed.webm)
-
-[Recording: the same call after the repaired move](docs/media/recording-new.webm)
-
 Where they come from:
 
-- `executions-unfixed.png`, `executions-new.png`, `recording-unfixed.webm`, `recording-new.webm`: made on 2026-12-31 with a real n8n and a real PostgreSQL, but **without Docker**: [the run](reports/native-run.md)
+- `recording-unfixed.webm`, `recording-new.webm`, `executions-unfixed.png`, `executions-new.png`: made on 2026-12-31 with a real n8n and a real PostgreSQL, but **without Docker**: [the run](reports/native-run.md)
 <!-- media:end -->
 
 ## How the tests work
@@ -107,6 +109,9 @@ Where they come from:
 - **Ten tests:** the faulty move, a wrong key, a move killed half way, the repaired move, a restart, a second move into the same
   database, a deliberately damaged copy, the upgrade, and two ways back.
 - **A step that did not run is reported as "not run"**, never as passed.
+- **Captions are checked too.** A caption in the recordings is added only after n8n has confirmed what it says, and the capture
+  fails if one of n8n's own pop-ups is still open, or anything covers the list, the status or a workflow node:
+  [docs/media/README.md](docs/media/README.md).
 
 GitHub Actions runs all of it from an empty machine on every push ([.github/workflows/test.yml](.github/workflows/test.yml)).
 
@@ -145,7 +150,7 @@ What has not been tested:
 | `migrate/migrate.sh` | the repaired move |
 | `demo/` | the old npm system, its made-up workflows and credentials, the stand-in services |
 | `tests/` | reading, using and judging a system; the report writer; `unfixed-migrate.sh`, the faulty move |
-| `capture/` | screenshots and recordings of the n8n editor |
+| `capture/` | screenshots and captioned recordings of the n8n editor |
 | `docs/` | checklist, way back, pictures |
 | `reports/` | generated acceptance report; separate reports of the lab runs and the run without Docker |
 | `scripts/` | repository checks; fills the generated parts of this README; draws the picture |

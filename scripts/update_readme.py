@@ -20,10 +20,12 @@ MEDIA_README = ROOT / "docs/media/README.md"
 REPORT = "reports/acceptance.md"
 MEDIA = {
     "docs/media/result.svg": "![Result of every test in the last committed run]({})",
+    "docs/media/recording-unfixed.gif": "![Official tools only: the old data is there, but a new request is answered with an error and not saved]({})",
+    "docs/media/recording-unfixed.webm": "[Full recording, official tools only (WebM)]({})",
+    "docs/media/recording-new.gif": "![Repaired move: the same request succeeds and is saved]({})",
+    "docs/media/recording-new.webm": "[Full recording, repaired move (WebM)]({})",
     "docs/media/executions-unfixed.png": "![n8n after the official tools only: the call is not in the list]({})",
     "docs/media/executions-new.png": "![n8n after the repaired move: the call is in the list]({})",
-    "docs/media/recording-unfixed.webm": "[Recording: one call after the official tools only]({})",
-    "docs/media/recording-new.webm": "[Recording: the same call after the repaired move]({})",
 }
 
 

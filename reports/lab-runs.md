@@ -59,6 +59,8 @@ and a user name with password. The services were stand-ins inside the test bench
 - All 5 workflows, 3 credentials and 113 old executions were unchanged. Workflows, webhook and schedule ran and all 3 credentials were
   accepted.
 - The 19 stored executions were counted before the upgrade. Afterwards the bench did not count them separately.
+- Counted later, in another run: the automated suite of this repository, on GitHub in containers with fictional data (commit 4ee8c98,
+  31 December 2026), stored 6 new executions after the upgrade, 5 from calls and 1 from the schedule.
 
 ## 4. Way back
 
@@ -66,7 +68,7 @@ and a user name with password. The services were stand-ins inside the test bench
 - Each time all workflows, credentials and executions were back and unchanged, the workflows ran and all 3 credentials were accepted.
 - In scenario 2 the old n8n was up 6.4 seconds after the restore; with all checks it took 36.6 seconds.
 - **Not run in the lab:** going back from 3.7.6 to 2.50.21 with a PostgreSQL backup. The automated suite of this repository contains
-  that test, and that suite has its own report.
+  that test. It passed on GitHub in containers with fictional data (commit 4ee8c98, 31 December 2026).
 
 ## 5. Interrupted on purpose
 
