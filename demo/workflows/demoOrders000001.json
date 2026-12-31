@@ -1,0 +1,63 @@
+{
+  "id": "demoOrders000001",
+  "name": "Save an order",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "webhookId": "demo-order",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "demo-order",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "position": [
+        0,
+        0
+      ],
+      "id": "0001-1"
+    },
+    {
+      "name": "Save order",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO orders (order_no, customer, amount) VALUES ($1, $2, $3) RETURNING order_no",
+        "options": {
+          "queryReplacement": "={{ [$json.body.order_no, $json.body.customer, $json.body.amount] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "demoShopDatabase",
+          "name": "Shop database"
+        }
+      },
+      "position": [
+        220,
+        0
+      ],
+      "id": "0001-2"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Save order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "demoReport000001",
+  "name": "Download a report",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "webhookId": "demo-report",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "demo-report",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "position": [
+        0,
+        0
+      ],
+      "id": "0001-1"
+    },
+    {
+      "name": "Download report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "http://partner:8080/report",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "options": {}
+      },
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "demoReportLogin1",
+          "name": "Report login"
+        }
+      },
+      "position": [
+        220,
+        0
+      ],
+      "id": "0001-2"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Download report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

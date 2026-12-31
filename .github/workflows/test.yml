@@ -1,0 +1,92 @@
+name: test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      commit_results:
+        description: Commit the generated report, screenshots and recordings to this branch
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 scripts/check_repo.py && python3 scripts/update_readme.py --check
+      - run: bash -n demo.sh && shellcheck demo.sh migrate/migrate.sh tests/unfixed-migrate.sh demo/seed.sh
+      - name: The judge itself, without Docker
+        run: node --test tests/*.test.mjs
+      - run: docker compose config --quiet
+
+  acceptance:
+    needs: static
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v7
+      - name: Old system, faulty move, breakage, repaired move, upgrade, rollback
+        env:
+          GIT_COMMIT: ${{ github.sha }}
+        run: bash demo.sh
+      - name: Screenshots and recordings of the n8n editor
+        run: bash demo.sh media
+      - name: Report on the run page
+        if: always()
+        run: cat reports/acceptance.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Logs on failure
+        if: failure()
+        run: |
+          docker compose --profile tools logs --tail 100
+          tail -n 60 work/*.log || true
+      # work/ holds the backup and the encryption key of the demo, so only the reports are uploaded.
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: acceptance-report
+          path: |
+            reports/acceptance.md
+            reports/acceptance.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: media
+          path: |
+            docs/media/*.png
+            docs/media/*.webm
+      - if: always()
+        run: bash demo.sh down
+
+  # Only when started by hand with the box ticked, and only if every test passed.
+  commit-results:
+    if: github.event_name == 'workflow_dispatch' && inputs.commit_results
+    needs: acceptance
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: acceptance-report
+          path: reports
+      - uses: actions/download-artifact@v7
+        with:
+          name: media
+          path: docs/media
+      - run: |
+          python3 scripts/draw_result.py
+          python3 scripts/update_readme.py
+          python3 scripts/check_repo.py
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add README.md reports docs/media
+          git diff --cached --quiet || git commit -m "Acceptance report and media from run ${{ github.run_id }}"
+          git push

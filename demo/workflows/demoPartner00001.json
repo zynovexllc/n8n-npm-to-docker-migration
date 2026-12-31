@@ -1,0 +1,62 @@
+{
+  "id": "demoPartner00001",
+  "name": "Fetch customers from a partner",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "webhookId": "demo-partner",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "demo-partner",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "position": [
+        0,
+        0
+      ],
+      "id": "0001-1"
+    },
+    {
+      "name": "Fetch customers",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "http://partner:8080/customers",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "demoPartnerKey01",
+          "name": "Partner API key"
+        }
+      },
+      "position": [
+        220,
+        0
+      ],
+      "id": "0001-2"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Fetch customers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
