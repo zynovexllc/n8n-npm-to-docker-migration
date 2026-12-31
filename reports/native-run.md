@@ -1,6 +1,6 @@
 # Run without Docker
 
-**Not the acceptance run.** That one needs Docker and has not happened yet: [acceptance.md](acceptance.md).
+**Not the acceptance run.** That one needs Docker and has its own report: [acceptance.md](acceptance.md).
 
 | | |
 |---|---|
@@ -30,4 +30,5 @@ The first attempt failed. The demo gave n8n an ordinary PostgreSQL user, and n8n
 `demo/db/init.sql` now grants that one right, `migrate.sh` checks for it before it starts, and the
 [checklist](../docs/checklist.md) names it. Without the right, `migrate.sh` was seen to refuse with exit code 1.
 
-The screenshots and recordings in [docs/media](../docs/media/README.md) come from this run.
+This run also made the first screenshots and recordings of this repository. A later run can replace them;
+[docs/media](../docs/media/README.md) says which run made the ones that are there now.

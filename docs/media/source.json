@@ -1,0 +1,26 @@
+{
+  "executions-new.png": {
+    "commit": null,
+    "date": "2026-12-31",
+    "made": "without Docker",
+    "sha256": "4086882d6d21e3b58c26da882ea320e5d5259d2b5d5833b99fb243831578f920"
+  },
+  "executions-unfixed.png": {
+    "commit": null,
+    "date": "2026-12-31",
+    "made": "without Docker",
+    "sha256": "d5d8288933e635c62b4c3764cf67999f331f76ba866253717f492bf861ad94e5"
+  },
+  "recording-new.webm": {
+    "commit": null,
+    "date": "2026-12-31",
+    "made": "without Docker",
+    "sha256": "25a2c913c2369d7d54049423a443f3a1ec845c3a70a6578c949e4c11b48f51bd"
+  },
+  "recording-unfixed.webm": {
+    "commit": null,
+    "date": "2026-12-31",
+    "made": "without Docker",
+    "sha256": "acd47680625a8c7758362636854baaf9607875b5547a191d4695347261547a01"
+  }
+}

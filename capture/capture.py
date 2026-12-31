@@ -9,7 +9,9 @@ Files are kept only if n8n really did what they are meant to show.
 
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 import shutil
 import sys
 import time
@@ -56,6 +58,20 @@ def open_list(page: Page) -> None:
     page.wait_for_timeout(3000)
 
 
+def note_source(names: list[str]) -> None:
+    """Records which run made these files. scripts/update_readme.py turns it into the text beside the pictures."""
+    path = OUT / "source.json"
+    source = json.loads(path.read_text()) if path.exists() else {}
+    for f in names:
+        source[f] = {
+            "made": "containers",
+            "date": time.strftime("%Y-%m-%d", time.gmtime()),
+            "commit": os.environ.get("GIT_COMMIT") or None,
+            "sha256": hashlib.sha256((OUT / f).read_bytes()).hexdigest(),
+        }
+    path.write_text(json.dumps(source, indent=2, sort_keys=True) + "\n")
+
+
 def main() -> int:
     name = sys.argv[1]
     expected = EXPECTED[name]
@@ -85,6 +101,7 @@ def main() -> int:
         raise RuntimeError(f"{name}: HTTP {status}, {added} executions added; expected {expected}. Nothing kept.")
     shutil.copy(shot, OUT / f"executions-{name}.png")
     shutil.copy(video, OUT / f"recording-{name}.webm")
+    note_source([f"executions-{name}.png", f"recording-{name}.webm"])
     print(f"{name}: HTTP {status}, {added} executions added; wrote executions-{name}.png and recording-{name}.webm")
     return 0
 

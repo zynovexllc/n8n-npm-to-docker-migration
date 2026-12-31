@@ -60,6 +60,10 @@ flowchart LR
 
 You need Docker with Compose v2 and Bash. No accounts, no keys, no `.env` file.
 
+**Keep 30 GB of disk free** where Docker stores its data. That is a cautious estimate, not a measurement. The published images
+are about 2.2 GB to download and take more once unpacked; the old n8n, installed with npm, comes on top. An earlier version, which
+kept npm's download cache in the image, used about 10 GB for the old n8n alone and filled a GitHub runner with about 13 GB free.
+
 ```bash
 bash demo.sh
 ```
@@ -70,6 +74,8 @@ way back, and writes `reports/acceptance.md` and `reports/acceptance.json`. It e
 
 Single steps, in this order: `bash demo.sh old`, `unfixed`, `breakage`, `move`, `upgrade`, `rollback`, `report`.
 Afterwards, `bash demo.sh media` takes screenshots and recordings of the n8n editor. Clean up with `bash demo.sh down`.
+That removes containers, volumes and `work/`, but not the images or Docker's build cache. The demo never clears that cache, because
+other projects on your computer share it.
 
 <!-- media:start -->
 ![n8n after the official tools only: the call is not in the list](docs/media/executions-unfixed.png)
@@ -79,6 +85,10 @@ Afterwards, `bash demo.sh media` takes screenshots and recordings of the n8n edi
 [Recording: one call after the official tools only](docs/media/recording-unfixed.webm)
 
 [Recording: the same call after the repaired move](docs/media/recording-new.webm)
+
+Where they come from:
+
+- `executions-unfixed.png`, `executions-new.png`, `recording-unfixed.webm`, `recording-new.webm`: made on 2026-12-31 with a real n8n and a real PostgreSQL, but **without Docker**: [the run](reports/native-run.md)
 <!-- media:end -->
 
 ## How the tests work

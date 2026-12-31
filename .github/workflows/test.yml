@@ -32,11 +32,25 @@ jobs:
     timeout-minutes: 80
     steps:
       - uses: actions/checkout@v7
+      # The images need more room than the runner has free. Nothing here uses these toolkits.
+      - name: Make room on the runner
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          df -h /
       - name: Old system, faulty move, breakage, repaired move, upgrade, rollback
         env:
           GIT_COMMIT: ${{ github.sha }}
         run: bash demo.sh
+      # Only here, never in demo.sh: it empties the build cache of the whole machine, not just of this demo.
+      - name: Clear the Docker build cache
+        run: |
+          df -h /
+          docker builder prune --all --force
+          df -h /
       - name: Screenshots and recordings of the n8n editor
+        env:
+          GIT_COMMIT: ${{ github.sha }}
         run: bash demo.sh media
       - name: Report on the run page
         if: always()
@@ -44,6 +58,7 @@ jobs:
       - name: Logs on failure
         if: failure()
         run: |
+          df -h /
           docker compose --profile tools logs --tail 100
           tail -n 60 work/*.log || true
       # work/ holds the backup and the encryption key of the demo, so only the reports are uploaded.
@@ -60,6 +75,7 @@ jobs:
           path: |
             docs/media/*.png
             docs/media/*.webm
+            docs/media/source.json
       - if: always()
         run: bash demo.sh down
 

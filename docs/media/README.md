@@ -1,8 +1,14 @@
 # Pictures and recordings
 
-The screenshots and recordings in this copy were made on 31 December 2026 with a real n8n and a real PostgreSQL, but
-**without Docker**: [reports/native-run.md](../../reports/native-run.md). A GitHub run with **commit_results** replaces them.
-`result.svg` appears only after that run. Nothing here is edited by hand.
+Which run made the files that are here now:
+
+<!-- source:start -->
+- `executions-unfixed.png`, `executions-new.png`, `recording-unfixed.webm`, `recording-new.webm`: made on 2026-12-31 with a real n8n and a real PostgreSQL, but **without Docker**: [the run](../../reports/native-run.md)
+<!-- source:end -->
+
+[scripts/update_readme.py](../../scripts/update_readme.py) writes these lines from `source.json`, where the capture records every file it
+makes. A GitHub run with **commit_results** replaces the files and the lines together. `result.svg` appears only after such a run.
+No picture or recording is edited by hand. The entries in `source.json` for the run without Docker were added by hand afterwards.
 
 | File | Shows | Made by |
 |---|---|---|
