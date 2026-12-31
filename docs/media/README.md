@@ -3,7 +3,7 @@
 Which run made the files that are here now:
 
 <!-- source:start -->
-- `recording-unfixed.webm`, `recording-new.webm`, `executions-unfixed.png`, `executions-new.png`: made on 2026-12-31 with a real n8n and a real PostgreSQL, but **without Docker**: [the run](../../reports/native-run.md)
+- `recording-unfixed.gif`, `recording-unfixed.webm`, `recording-new.gif`, `recording-new.webm`, `executions-unfixed.png`, `executions-new.png`: made on 2026-12-31 in containers by `bash demo.sh media`, commit f4c084a6afc0cb261a271027bfc99b26c36e270e
 <!-- source:end -->
 
 [scripts/update_readme.py](../../scripts/update_readme.py) writes these lines from `source.json`, where the capture records every file it

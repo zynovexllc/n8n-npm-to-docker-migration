@@ -1,0 +1,335 @@
+{
+  "started": "2026-12-31T13:41:29Z",
+  "commit": "f4c084a6afc0cb261a271027bfc99b26c36e270e",
+  "passed": 10,
+  "total": 10,
+  "old": {
+    "n8n": "2.50.21",
+    "database": "SQLite",
+    "workflows": 5,
+    "credentials": 3,
+    "executions": 108,
+    "byStatus": {
+      "success": 87,
+      "error": 21
+    }
+  },
+  "upgradedTo": "3.7.6",
+  "movedCounters": [
+    "execution_entity: next id was 1, highest imported id is 108; moved",
+    "instance_version_history: next id was 1, highest imported id is 1; moved",
+    "workflow_statistics: next id was 1, highest imported id is 12; moved"
+  ],
+  "tests": [
+    {
+      "id": "unfixed",
+      "name": "Official tools only: the fault is reproduced and caught",
+      "result": "passed",
+      "detail": "nothing is missing, no good call works, no new execution is stored",
+      "rules": [
+        {
+          "id": "data.workflows",
+          "rule": "All workflows are there, unchanged",
+          "pass": true,
+          "measured": "5 before, 5 after; 0 missing, 0 changed"
+        },
+        {
+          "id": "data.credentials",
+          "rule": "All credentials are there, unchanged",
+          "pass": true,
+          "measured": "3 before, 3 after; 0 missing, 0 changed"
+        },
+        {
+          "id": "data.executions",
+          "rule": "All executions are there, unchanged",
+          "pass": true,
+          "measured": "108 before, 108 after; 0 missing, 0 changed"
+        },
+        {
+          "id": "use.answers",
+          "rule": "New calls are answered correctly",
+          "pass": false,
+          "measured": "1 of 5 calls (500, 500, 500, 500, 500)"
+        },
+        {
+          "id": "use.logins",
+          "rule": "Every saved login is accepted by its service",
+          "pass": false,
+          "measured": "0 of 3"
+        },
+        {
+          "id": "use.stored",
+          "rule": "New executions are stored",
+          "pass": false,
+          "measured": "0 from 5 calls, 0 from the schedule"
+        }
+      ],
+      "signs": [
+        {
+          "rule": "The copy looks complete: nothing missing, nothing changed",
+          "pass": true,
+          "measured": "3 of 3 kinds of data"
+        },
+        {
+          "rule": "Every good call is answered with HTTP 500",
+          "pass": true,
+          "measured": "4 of 4"
+        },
+        {
+          "rule": "Not one new execution is stored",
+          "pass": true,
+          "measured": "0 from calls, 0 from the schedule"
+        },
+        {
+          "rule": "n8n reports an execution id that is already taken",
+          "pass": true,
+          "measured": "10 times \"duplicate key\", pk_e3e63bbf986767844bbe1166d4e"
+        }
+      ]
+    },
+    {
+      "id": "wrong-key",
+      "name": "Wrong encryption key: refused, target left empty",
+      "result": "passed",
+      "detail": "exit code 1; said \"N8N_ENCRYPTION_KEY is not the key in the old config file\""
+    },
+    {
+      "id": "interrupted",
+      "name": "Move killed half way: reported as failed, old system untouched",
+      "result": "passed",
+      "detail": "exit code 137; killed while importing, old system unchanged"
+    },
+    {
+      "id": "move",
+      "name": "Repaired move, same version",
+      "result": "passed",
+      "detail": "every rule kept",
+      "rules": [
+        {
+          "id": "data.workflows",
+          "rule": "All workflows are there, unchanged",
+          "pass": true,
+          "measured": "5 before, 5 after; 0 missing, 0 changed"
+        },
+        {
+          "id": "data.credentials",
+          "rule": "All credentials are there, unchanged",
+          "pass": true,
+          "measured": "3 before, 3 after; 0 missing, 0 changed"
+        },
+        {
+          "id": "data.executions",
+          "rule": "All executions are there, unchanged",
+          "pass": true,
+          "measured": "108 before, 108 after; 0 missing, 0 changed"
+        },
+        {
+          "id": "use.answers",
+          "rule": "New calls are answered correctly",
+          "pass": true,
+          "measured": "5 of 5 calls (200, 200, 200, 200, 500)"
+        },
+        {
+          "id": "use.logins",
+          "rule": "Every saved login is accepted by its service",
+          "pass": true,
+          "measured": "3 of 3"
+        },
+        {
+          "id": "use.stored",
+          "rule": "New executions are stored",
+          "pass": true,
+          "measured": "5 from 5 calls, 3 from the schedule"
+        }
+      ]
+    },
+    {
+      "id": "restart",
+      "name": "Still works after a restart",
+      "result": "passed",
+      "detail": "every rule kept",
+      "rules": [
+        {
+          "id": "data.workflows",
+          "rule": "All workflows are there, unchanged",
+          "pass": true,
+          "measured": "5 before, 5 after; 0 missing, 0 changed"
+        },
+        {
+          "id": "data.credentials",
+          "rule": "All credentials are there, unchanged",
+          "pass": true,
+          "measured": "3 before, 3 after; 0 missing, 0 changed"
+        },
+        {
+          "id": "data.executions",
+          "rule": "All executions are there, unchanged",
+          "pass": true,
+          "measured": "108 before, 108 after; 0 missing, 0 changed"
+        },
+        {
+          "id": "use.answers",
+          "rule": "New calls are answered correctly",
+          "pass": true,
+          "measured": "5 of 5 calls (200, 200, 200, 200, 500)"
+        },
+        {
+          "id": "use.logins",
+          "rule": "Every saved login is accepted by its service",
+          "pass": true,
+          "measured": "3 of 3"
+        },
+        {
+          "id": "use.stored",
+          "rule": "New executions are stored",
+          "pass": true,
+          "measured": "5 from 5 calls, 2 from the schedule"
+        }
+      ]
+    },
+    {
+      "id": "not-empty",
+      "name": "Second move into the same database: refused",
+      "result": "passed",
+      "detail": "exit code 1; said \"the target database is not empty\""
+    },
+    {
+      "id": "damage",
+      "name": "Three deleted executions and one altered workflow are noticed",
+      "result": "passed",
+      "detail": "3 executions missing, 1 workflow changed"
+    },
+    {
+      "id": "upgrade",
+      "name": "Upgrade to 3.7.6",
+      "result": "passed",
+      "detail": "every rule kept",
+      "rules": [
+        {
+          "id": "data.workflows",
+          "rule": "All workflows are there, unchanged",
+          "pass": true,
+          "measured": "5 before, 5 after; 0 missing, 0 changed"
+        },
+        {
+          "id": "data.credentials",
+          "rule": "All credentials are there, unchanged",
+          "pass": true,
+          "measured": "3 before, 3 after; 0 missing, 0 changed"
+        },
+        {
+          "id": "data.executions",
+          "rule": "All executions are there, unchanged",
+          "pass": true,
+          "measured": "125 before, 125 after; 0 missing, 0 changed"
+        },
+        {
+          "id": "use.answers",
+          "rule": "New calls are answered correctly",
+          "pass": true,
+          "measured": "5 of 5 calls (200, 200, 200, 200, 500)"
+        },
+        {
+          "id": "use.logins",
+          "rule": "Every saved login is accepted by its service",
+          "pass": true,
+          "measured": "3 of 3"
+        },
+        {
+          "id": "use.stored",
+          "rule": "New executions are stored",
+          "pass": true,
+          "measured": "5 from 5 calls, 12 from the schedule"
+        }
+      ]
+    },
+    {
+      "id": "downgrade",
+      "name": "Way back from 3.7.6 to 2.50.21 with the PostgreSQL backup",
+      "result": "passed",
+      "detail": "every rule kept",
+      "rules": [
+        {
+          "id": "data.workflows",
+          "rule": "All workflows are there, unchanged",
+          "pass": true,
+          "measured": "5 before, 5 after; 0 missing, 0 changed"
+        },
+        {
+          "id": "data.credentials",
+          "rule": "All credentials are there, unchanged",
+          "pass": true,
+          "measured": "3 before, 3 after; 0 missing, 0 changed"
+        },
+        {
+          "id": "data.executions",
+          "rule": "All executions are there, unchanged",
+          "pass": true,
+          "measured": "125 before, 125 after; 0 missing, 0 changed"
+        },
+        {
+          "id": "use.answers",
+          "rule": "New calls are answered correctly",
+          "pass": true,
+          "measured": "5 of 5 calls (200, 200, 200, 200, 500)"
+        },
+        {
+          "id": "use.logins",
+          "rule": "Every saved login is accepted by its service",
+          "pass": true,
+          "measured": "3 of 3"
+        },
+        {
+          "id": "use.stored",
+          "rule": "New executions are stored",
+          "pass": true,
+          "measured": "5 from 5 calls, 2 from the schedule"
+        }
+      ]
+    },
+    {
+      "id": "rollback",
+      "name": "Way back to the old npm and SQLite system with its backup",
+      "result": "passed",
+      "detail": "every rule kept",
+      "rules": [
+        {
+          "id": "data.workflows",
+          "rule": "All workflows are there, unchanged",
+          "pass": true,
+          "measured": "5 before, 5 after; 0 missing, 0 changed"
+        },
+        {
+          "id": "data.credentials",
+          "rule": "All credentials are there, unchanged",
+          "pass": true,
+          "measured": "3 before, 3 after; 0 missing, 0 changed"
+        },
+        {
+          "id": "data.executions",
+          "rule": "All executions are there, unchanged",
+          "pass": true,
+          "measured": "108 before, 108 after; 0 missing, 0 changed"
+        },
+        {
+          "id": "use.answers",
+          "rule": "New calls are answered correctly",
+          "pass": true,
+          "measured": "5 of 5 calls (200, 200, 200, 200, 500)"
+        },
+        {
+          "id": "use.logins",
+          "rule": "Every saved login is accepted by its service",
+          "pass": true,
+          "measured": "3 of 3"
+        },
+        {
+          "id": "use.stored",
+          "rule": "New executions are stored",
+          "pass": true,
+          "measured": "5 from 5 calls, 2 from the schedule"
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@ fault, repairs it, and tests the move, the upgrade and the way back.
 
 | What was run | Result |
 |---|---|
-| Automated suite, this repository | **Not run yet.** [reports/acceptance.md](reports/acceptance.md) is a placeholder until the first run |
+| Automated suite, this repository | [10 of 10 tests passed](reports/acceptance.md). n8n 2.50.21 to 3.7.6, 2026-12-31 |
 | GitHub Actions, containers, fictional data: upgrade to 3.7.6 | 6 new executions stored after the upgrade: 5 from calls, 1 from the schedule. Commit 4ee8c98, 31 December 2026 |
 | The same run: way back from 3.7.6 to 2.50.21 | passed. All 10 tests of that run passed |
 | By hand, without Docker | [8 of 10 tests passed. The upgrade and the way back from it could not run there; they passed in the containers on GitHub](reports/native-run.md) |
@@ -80,7 +80,13 @@ That removes containers, volumes and `work/`, but not the images or Docker's bui
 other projects on your computer share it.
 
 <!-- media:start -->
+![Result of every test in the last committed run](docs/media/result.svg)
+
+![Official tools only: the old data is there, but a new request is answered with an error and not saved](docs/media/recording-unfixed.gif)
+
 [Full recording, official tools only (WebM)](docs/media/recording-unfixed.webm)
+
+![Repaired move: the same request succeeds and is saved](docs/media/recording-new.gif)
 
 [Full recording, repaired move (WebM)](docs/media/recording-new.webm)
 
@@ -90,7 +96,7 @@ other projects on your computer share it.
 
 Where they come from:
 
-- `recording-unfixed.webm`, `recording-new.webm`, `executions-unfixed.png`, `executions-new.png`: made on 2026-12-31 with a real n8n and a real PostgreSQL, but **without Docker**: [the run](reports/native-run.md)
+- `recording-unfixed.gif`, `recording-unfixed.webm`, `recording-new.gif`, `recording-new.webm`, `executions-unfixed.png`, `executions-new.png`: made on 2026-12-31 in containers by `bash demo.sh media`, commit f4c084a6afc0cb261a271027bfc99b26c36e270e
 <!-- media:end -->
 
 ## How the tests work

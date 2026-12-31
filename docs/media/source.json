@@ -1,26 +1,38 @@
 {
   "executions-new.png": {
-    "commit": null,
+    "commit": "f4c084a6afc0cb261a271027bfc99b26c36e270e",
     "date": "2026-12-31",
-    "made": "without Docker",
-    "sha256": "4086882d6d21e3b58c26da882ea320e5d5259d2b5d5833b99fb243831578f920"
+    "made": "containers",
+    "sha256": "2b6ce5f675bef8cf8186ab300c5f2c9155289e1ffd75c5032e7d7f8a4a83eb25"
   },
   "executions-unfixed.png": {
-    "commit": null,
+    "commit": "f4c084a6afc0cb261a271027bfc99b26c36e270e",
     "date": "2026-12-31",
-    "made": "without Docker",
-    "sha256": "d5d8288933e635c62b4c3764cf67999f331f76ba866253717f492bf861ad94e5"
+    "made": "containers",
+    "sha256": "d23176ac94ece3ba0a29f9accf9991dd132afb2188ae557d359218f3f858eb01"
+  },
+  "recording-new.gif": {
+    "commit": "f4c084a6afc0cb261a271027bfc99b26c36e270e",
+    "date": "2026-12-31",
+    "made": "containers",
+    "sha256": "0ec1236a05ee33239587a6318a81b37878d7196157d55f3ddb51e4931b2ffbed"
   },
   "recording-new.webm": {
-    "commit": null,
+    "commit": "f4c084a6afc0cb261a271027bfc99b26c36e270e",
     "date": "2026-12-31",
-    "made": "without Docker",
-    "sha256": "25a2c913c2369d7d54049423a443f3a1ec845c3a70a6578c949e4c11b48f51bd"
+    "made": "containers",
+    "sha256": "722a1929e1427054a10276436c9dad25a1e45c82d53eb1aeb9fd6f0346d67ed8"
+  },
+  "recording-unfixed.gif": {
+    "commit": "f4c084a6afc0cb261a271027bfc99b26c36e270e",
+    "date": "2026-12-31",
+    "made": "containers",
+    "sha256": "d425d1932c331c14e517a575969e904574b214c81e3fe17557445b34fe1b1b05"
   },
   "recording-unfixed.webm": {
-    "commit": null,
+    "commit": "f4c084a6afc0cb261a271027bfc99b26c36e270e",
     "date": "2026-12-31",
-    "made": "without Docker",
-    "sha256": "acd47680625a8c7758362636854baaf9607875b5547a191d4695347261547a01"
+    "made": "containers",
+    "sha256": "74547b93636e4a895d30717b89572c320d59982a7ab172bfa9441e87d9947445"
   }
 }
