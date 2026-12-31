@@ -13,15 +13,16 @@ fault, repairs it, and tests the move, the upgrade and the way back.
 | What was run | Result |
 |---|---|
 | Automated suite, this repository | **Not run yet.** [reports/acceptance.md](reports/acceptance.md) is a placeholder until the first run |
+| By hand, without Docker | [8 of 10 tests passed, 2 not run: the upgrade and the way back from it](reports/native-run.md) |
 | Lab, official tools only | [5 workflows, 3 credentials, 114 executions: all there. New executions stored: 0. Good calls answered: 0 of 4](reports/lab-runs.md#1-official-tools-only) |
 | Lab, repaired move | [5 workflows, 3 credentials, 113 executions: all there. New executions stored: 19. All 3 logins accepted](reports/lab-runs.md#2-repaired-move) |
 | Lab, upgrade to 3.7.6 | [the same 5, 3 and 113 unchanged; workflows run, all 3 logins accepted](reports/lab-runs.md#3-upgrade-to-376) |
 | Lab, way back to npm and SQLite | [the same 5, 3 and 113 restored from the backup; the old system works](reports/lab-runs.md#4-way-back) |
 | Lab, move interrupted on purpose | [reported as failed, never as finished; the old system came back with all 5, 3 and 114. This run used the lab's own script](reports/lab-runs.md#5-interrupted-on-purpose) |
 
-The two kinds of evidence are separate on purpose. The automated suite is what you can repeat. The lab runs were
-started by hand, each scenario once, on a separate test bench with its own demo workflows. They used the same two migration
-scripts as this repository, except for the interrupted run.
+The kinds of evidence are separate on purpose. The automated suite is what you can repeat. The lab runs were
+started by hand, each scenario once, on a separate test bench with its own demo workflows. They used the two migration
+scripts of this repository as they were then, except for the interrupted run; [what changed since](reports/lab-runs.md).
 
 ## What goes wrong
 
@@ -35,7 +36,7 @@ duplicate key value violates unique constraint "pk_e3e63bbf986767844bbe1166d4e"
 
 [migrate/migrate.sh](migrate/migrate.sh) uses the same official tools and then moves every counter that is behind
 past the highest imported number. It also refuses to start with the wrong encryption key or into a database that
-already holds data.
+already holds data, and it checks first that the database user has the one extra right n8n's importer needs.
 
 A count before and after cannot find this fault. Only using the new system does.
 
@@ -71,7 +72,13 @@ Single steps, in this order: `bash demo.sh old`, `unfixed`, `breakage`, `move`, 
 Afterwards, `bash demo.sh media` takes screenshots and recordings of the n8n editor. Clean up with `bash demo.sh down`.
 
 <!-- media:start -->
-*No pictures yet.* A real run produces them: [docs/media/README.md](docs/media/README.md).
+![n8n after the official tools only: the call is not in the list](docs/media/executions-unfixed.png)
+
+![n8n after the repaired move: the call is in the list](docs/media/executions-new.png)
+
+[Recording: one call after the official tools only](docs/media/recording-unfixed.webm)
+
+[Recording: the same call after the repaired move](docs/media/recording-new.webm)
 <!-- media:end -->
 
 ## How the tests work
@@ -130,7 +137,7 @@ What has not been tested:
 | `tests/` | reading, using and judging a system; the report writer; `unfixed-migrate.sh`, the faulty move |
 | `capture/` | screenshots and recordings of the n8n editor |
 | `docs/` | checklist, way back, pictures |
-| `reports/` | generated acceptance report; separate report of the lab runs |
+| `reports/` | generated acceptance report; separate reports of the lab runs and the run without Docker |
 | `scripts/` | repository checks; fills the generated parts of this README; draws the picture |
 
 ## License

@@ -51,6 +51,10 @@ Replace the example names, versions and passwords. `/srv/n8n-move` is any empty 
 - [ ] Unpack that backup into `/srv/n8n-move/source` and work only with this copy. The container runs as user 1000, which
       must be able to read it, and to write to an empty `/srv/n8n-move/work`.
 - [ ] Start PostgreSQL with an **empty** database for n8n.
+- [ ] Give the n8n database user the one right that n8n's importer needs. Without it the import stops with
+      `permission denied to set parameter "session_replication_role"`. As administrator, PostgreSQL 15 or newer:
+      `GRANT SET ON PARAMETER session_replication_role TO n8n;`. Older versions need a superuser for the move. A hosted
+      PostgreSQL may not allow either; find out before the day of the move. Not tested on one.
 - [ ] Put the key and the `DB_*` settings into a file that only you can read, `/srv/n8n-move/n8n.env`, and run the move:
 
   ```bash
@@ -61,6 +65,7 @@ Replace the example names, versions and passwords. `/srv/n8n-move` is any empty 
   ```
 
 - [ ] The last line must be `migration finished` and the exit code 0. Anything else: empty the target database, find the reason, start again.
+- [ ] Take the right away again: `REVOKE SET ON PARAMETER session_replication_role FROM n8n;`
 - [ ] Delete `/srv/n8n-move/work`. It holds a readable copy of your data.
 
 ## 5. Check the new system before anyone relies on it

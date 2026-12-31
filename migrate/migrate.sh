@@ -33,6 +33,13 @@ async function preflight() {
     if ((await db.query('SELECT to_regclass($1) r', [name])).rows[0].r === null) continue;
     if ((await db.query(`SELECT 1 FROM ${name} LIMIT 1`)).rows.length) throw new Error(`the target database is not empty: ${t}`);
   }
+  // n8n's importer switches foreign key checks off with this setting. An ordinary PostgreSQL user may not.
+  try {
+    await db.query('SET session_replication_role = replica');
+    await db.query('RESET session_replication_role');
+  } catch (x) {
+    throw new Error(`${x.message}; as administrator run: GRANT SET ON PARAMETER session_replication_role TO ${q(e.DB_POSTGRESDB_USER)}`);
+  }
 }
 
 // The importer copies old ids but leaves some of PostgreSQL's id counters at the start. The next id is then
@@ -68,12 +75,12 @@ async function counters() {
 JS
 }
 
-echo "[1/4] checking the key and that the target database is empty"
+echo "[1/4] checking the key, that the target database is empty, and the rights of its user"
 database preflight
 
 echo "[2/4] exporting from a copy of the SQLite database, execution history included"
 mkdir "$WORK/export"
-cp -r "$SOURCE_DIR" "$WORK/.n8n"
+cp -R "$SOURCE_DIR" "$WORK/.n8n"
 chmod -R u+rwX "$WORK/.n8n"
 export N8N_USER_FOLDER="$WORK"
 DB_TYPE=sqlite n8n export:entities --outputDir="$WORK/export" --includeExecutionHistoryDataTables=true

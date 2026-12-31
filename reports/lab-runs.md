@@ -11,7 +11,7 @@ Written by hand from the recorded results. This is not the automated suite of th
 | Data | made up: 5 workflows, 3 credentials, 113 or 114 past executions, 21 of them failures. The number differs because a schedule runs every 5 seconds while the old system is being filled |
 | Started by | **hand**, on a separate test bench with its own demo workflows and its own checks |
 | How often | The repaired move ran twice, in scenarios 2 and 3. Otherwise each of the four scenarios (sections 1, 2, 3 and 5) **once**. The way back was practised at the end of all four |
-| Scripts | scenarios 1 to 3: the same bytes as [tests/unfixed-migrate.sh](../tests/unfixed-migrate.sh) and [migrate/migrate.sh](../migrate/migrate.sh). The interrupted one: see section 5 |
+| Scripts | scenarios 1 to 3: [tests/unfixed-migrate.sh](../tests/unfixed-migrate.sh) and [migrate/migrate.sh](../migrate/migrate.sh) as they were on that day. Changed since: `cp -R` instead of `cp -r` in both, and `migrate.sh` now checks the rights of the database user before it starts. On the test bench that user was an administrator, so the missing right did not show there. The interrupted one: see section 5 |
 
 ## Summary
 

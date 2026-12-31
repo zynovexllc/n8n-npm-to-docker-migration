@@ -3,7 +3,7 @@
 # that they catch what is wrong afterwards. Do not use it for a real move; use migrate/migrate.sh.
 set -eu
 mkdir "$WORK/export"
-cp -r "$SOURCE_DIR" "$WORK/.n8n"
+cp -R "$SOURCE_DIR" "$WORK/.n8n"
 chmod -R u+rwX "$WORK/.n8n"
 export N8N_USER_FOLDER="$WORK"
 DB_TYPE=sqlite n8n export:entities --outputDir="$WORK/export" --includeExecutionHistoryDataTables=true

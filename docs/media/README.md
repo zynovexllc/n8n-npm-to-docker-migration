@@ -1,6 +1,8 @@
 # Pictures and recordings
 
-They appear here only after a real run; until then this folder holds nothing but this page. Nothing here is edited by hand.
+The screenshots and recordings in this copy were made on 31 December 2026 with a real n8n and a real PostgreSQL, but
+**without Docker**: [reports/native-run.md](../../reports/native-run.md). A GitHub run with **commit_results** replaces them.
+`result.svg` appears only after that run. Nothing here is edited by hand.
 
 | File | Shows | Made by |
 |---|---|---|
